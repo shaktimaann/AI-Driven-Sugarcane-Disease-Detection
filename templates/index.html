@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CaneVision AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div>
+            <h1>CaneVision</h1>
+            <p>AI-Driven Precision Farming System</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span id="system-status">System Online</span>
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main>
+
+        <!-- Camera + Disease -->
+
+        <section class="top-grid">
+
+            <!-- Latest Image -->
+
+            <div class="card image-card">
+
+                <div class="card-header">
+                    <h2>Latest Crop Image</h2>
+                    <span id="camera-status">Checking...</span>
+                </div>
+
+                <div class="image-container">
+
+                    <img
+                        id="latest-image"
+                        src="{{ url_for('latest_image') }}"
+                        alt="Latest Sugarcane Image"
+                    >
+
+                </div>
+
+                <p id="image-time">
+                    Waiting for image...
+                </p>
+
+            </div>
+
+
+            <!-- Disease Detection -->
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Disease Detection</h2>
+                    <span id="disease-status">
+                        Waiting
+                    </span>
+                </div>
+
+                <div class="main-value"
+                     id="disease-name">
+                    Loading...
+                </div>
+
+                <div class="info-row">
+
+                    <span>Confidence</span>
+
+                    <strong id="disease-confidence">
+                        -- %
+                    </strong>
+
+                </div>
+
+                <div class="progress-container">
+
+                    <div
+                        id="confidence-bar"
+                        class="progress-bar"
+                        style="width: 0%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SENSOR + WEATHER ================= -->
+
+        <section class="three-grid">
+
+            <!-- Soil Moisture -->
+
+            <div class="card">
+
+                <div class="card-header">
+                    <h2>Soil Moisture</h2>
+                    <span id="moisture-status">
+                        Checking
+                    </span>
+                </div>
+
+                <div class="main-value">
+
+                    <span id="moisture-value">
+                        -- %
+                    </span>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Raw Value</span>
+
+                    <strong id="moisture-raw">
+                        --
+                    </strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Voltage</span>
+
+                    <strong id="moisture-voltage">
+                        -- V
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Weather -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>Weather</h2>
+
+                    <span id="weather-status">
+                        Checking
+                    </span>
+
+                </div>
+
+                <div class="main-value">
+
+                    <span id="temperature">
+                        -- °C
+                    </span>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Humidity</span>
+
+                    <strong id="humidity">
+                        -- %
+                    </strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Feels Like</span>
+
+                    <strong id="feels-like">
+                        -- °C
+                    </strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Rain</span>
+
+                    <strong id="rain">
+                        -- mm
+                    </strong>
+
+                </div>
+
+                <div class="weather-description"
+                     id="weather-description">
+
+                    Waiting for weather...
+
+                </div>
+
+            </div>
+
+
+            <!-- Crop Optimization -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>Crop Optimization</h2>
+
+                    <span id="optimization-status">
+                        Checking
+                    </span>
+
+                </div>
+
+                <div class="main-value"
+                     id="crop-status">
+
+                    Loading...
+
+                </div>
+
+                <p id="crop-condition">
+
+                    Waiting for analysis...
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI RECOMMENDATION ================= -->
+
+        <section class="card recommendation-card">
+
+            <div class="card-header">
+
+                <h2>AI Recommendation</h2>
+
+                <span id="ai-status">
+                    Local AI
+                </span>
+
+            </div>
+
+            <div class="recommendation-content">
+
+                <h3>Recommended Action</h3>
+
+                <p id="ai-recommendation">
+                    Waiting for AI recommendation...
+                </p>
+
+            </div>
+
+            <div class="condition-box">
+
+                <h3>Crop Condition</h3>
+
+                <p id="ai-condition">
+                    Waiting for crop condition...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MOISTURE GRAPH ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <h2>Soil Moisture Trend</h2>
+
+                <span>
+                    Historical Sensor Data
+                </span>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="moisture-chart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ALERTS ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <h2>System Alerts</h2>
+
+                <span id="alert-count">
+                    0
+                </span>
+
+            </div>
+
+            <div id="alerts-container">
+
+                <p class="no-alert">
+                    No alerts currently.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            CaneVision AI Dashboard |
+            Sugarcane Precision Farming
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- Dashboard JavaScript -->
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+    "status": "LIVE",
+    "temperature_c": 28.2,
+    "humidity_percent": 63,
+    "feels_like_c": 30.3,
+    "rain_mm": 0.0,
+    "precipitation_mm": 0.0,
+    "wind_speed_kmh": 17.0,
+    "weather": "Clear sky",
+    "weather_code": 0,
+    "data_source": "Open-Meteo",
+    "timestamp": "2026-11-23T14:15",
+    "retrieved_at": "2026-11-23T09:25:41.940254+00:00",
+    "latitude": 17.0612,
+    "longitude": 71.2812
+}

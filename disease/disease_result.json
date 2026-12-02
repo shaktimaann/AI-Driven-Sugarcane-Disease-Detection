@@ -1,0 +1,8 @@
+{
+    "image": "/home/jarvis/Desktop/AI_Precision_Farming/static/captured/latest.jpg",
+    "disease": "uncertain",
+    "confidence": 55.29,
+    "similarity": 85.49,
+    "sugarcane_detected": true,
+    "timestamp": "2026-11-23T14:55:46"
+}

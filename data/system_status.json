@@ -1,0 +1,39 @@
+{
+    "ai_agent": {
+        "timestamp": "2026-11-23T14:55:47",
+        "disease": "uncertain",
+        "confidence": 55.29,
+        "confidence_status": "LOW_CONFIDENCE",
+        "soil_moisture": {
+            "raw_value": 6898,
+            "voltage": 0.891,
+            "moisture_percent": 43.11,
+            "status": "NORMAL",
+            "timestamp": "2026-11-23T15:18:28"
+        },
+        "condition": "Sugarcane disease classification is uncertain.",
+        "action": "Disease prediction is uncertain. Capture another clear sugarcane image for reliable analysis."
+    },
+    "weather": {
+        "status": "LIVE",
+        "temperature_c": 28.2,
+        "humidity_percent": 63,
+        "feels_like_c": 30.3,
+        "rain_mm": 0.0,
+        "precipitation_mm": 0.0,
+        "wind_speed_kmh": 17.0,
+        "weather": "Clear sky",
+        "weather_code": 0,
+        "data_source": "Open-Meteo",
+        "timestamp": "2026-11-23T14:15",
+        "retrieved_at": "2026-11-23T09:25:41.940254+00:00",
+        "latitude": 17.0612,
+        "longitude": 71.2812
+    },
+    "yield_optimization": {
+        "status": "MONITOR",
+        "condition": "Disease prediction confidence is low. Additional monitoring is recommended.",
+        "recommended_action": "Capture another crop image and continue monitoring soil moisture.",
+        "timestamp": "2026-11-23T14:55:47"
+    }
+}
