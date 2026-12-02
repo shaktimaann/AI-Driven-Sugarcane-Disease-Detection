@@ -8,9 +8,7 @@ Main functions:
 2. Soil moisture monitoring
 3. Current weather monitoring
 4. Local AI-based recommendation
-5. Crop condition analysis
-6. Crop yield optimization status
-7. Flask web dashboard
+5. Flask web dashboard
 
 Hardware:
 
